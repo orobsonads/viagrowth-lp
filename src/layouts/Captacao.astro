@@ -1,0 +1,81 @@
+---
+// Layout das páginas de captação (anúncio → formulário). Sem menu: a página tem um trabalho só.
+// Pixel próprio do site (VIA Growth - Site (captação)); NÃO usar o Pixel ADV, que é da demo do CRM.
+interface Props {
+  titulo: string;
+  descricao: string;
+  og?: string;
+}
+const { titulo, descricao, og: ogPath = '/og-padrao.png' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL(ogPath, Astro.site).href;
+const naoIndexar = !!process.env.CONTEXT && process.env.CONTEXT !== 'production';
+const ano = new Date().getFullYear();
+const PIXEL = '1104168695985600';
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titulo}</title>
+  <meta name="description" content={descricao} />
+  <link rel="canonical" href={canonical} />
+  {naoIndexar && <meta name="robots" content="noindex, nofollow" />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VIA Growth" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content={titulo} />
+  <meta property="og:description" content={descricao} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={og} />
+  <meta name="theme-color" content="#070D1C" />
+  <link rel="icon" href="/logo-via.png" />
+  <script is:inline>window.dataLayer = window.dataLayer || [];</script>
+  <!-- V.I.A Motriz: origem da visita + cópia do formulário pro CRM da VIA Growth -->
+  <script is:inline src="https://app.viamotriz.com.br/rastreio.js" async></script>
+  <!-- Meta Pixel: VIA Growth - Site (captação) -->
+  <script is:inline define:vars={{ PIXEL }}>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL);
+    fbq('track', 'PageView');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style is:global>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #070D1C; --navy-2: #0E1730; --ciano: #22D3EE; --ciano-ink: #0B7A93;
+      --paper: #F7F8FB; --ink: #0B1426; --gray: #55607A; --line: #DFE4EC; --erro: #B42318;
+    }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-size-adjust: 100%; }
+    body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.6; color: var(--ink); background: var(--paper); overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--ciano); outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+    h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
+    h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); letter-spacing: -0.02em; font-weight: 800; }
+    .topo { background: var(--navy); padding: 18px 0; }
+    .topo img { height: 30px; width: auto; filter: invert(1); }
+    .rodape { background: var(--navy); color: #9DA9C0; font-size: 0.85rem; padding: 28px 0 40px; }
+    .rodape .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+    .rodape a { color: #C9D3E6; }
+  </style>
+</head>
+<body>
+  <header class="topo"><div class="wrap"><img src="/logo-via.png" alt="VIA Growth" width="123" height="30" /></div></header>
+  <main><slot /></main>
+  <footer class="rodape">
+    <div class="wrap">
+      <span>© {ano} VIA Growth · CNPJ 54.450.045/0001-97 · Barueri, SP</span>
+      <span><a href="/politica-de-privacidade/">Política de Privacidade</a> · contato@viagrowth.com.br</span>
+    </div>
+  </footer>
+</body>
+</html>

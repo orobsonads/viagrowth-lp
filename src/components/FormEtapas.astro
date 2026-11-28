@@ -1,0 +1,162 @@
+---
+// Formulário de uma pergunta por tela. Um <form> só (Netlify Forms + rastreio.js do V.I.A Motriz
+// lêem o envio inteiro). Regra da casa: nada de pergunta de faturamento ou verba (derruba conversão).
+interface Etapa { campo: string; pergunta: string; opcoes: string[]; multipla?: boolean }
+interface Props {
+  nome: string;            // form-name no Netlify
+  etapas: Etapa[];
+  empresaRotulo: string;   // "Nome da loja", "Nome da locadora"
+  evento: string;          // rótulo do lead no dataLayer/Pixel
+}
+const { nome, etapas, empresaRotulo, evento } = Astro.props;
+const total = etapas.length + 1;
+---
+<div class="fe" data-evento={evento}>
+  <div class="fe-barra" aria-hidden="true"><span id="fe-prog"></span></div>
+  <form class="fe-form" name={nome} method="POST" data-netlify="true" netlify-honeypot="site-empresa">
+    <input type="hidden" name="form-name" value={nome} />
+    <p class="fe-hp"><label>Não preencha: <input name="site-empresa" tabindex="-1" autocomplete="off" /></label></p>
+    <input type="hidden" name="utm" class="fe-utm" value="" />
+    <input type="hidden" name="pagina" class="fe-pagina" value="" />
+
+    {etapas.map((e, i) => (
+      <fieldset class="fe-etapa" data-i={i} hidden={i !== 0}>
+        <legend><span class="fe-num">{i + 1} de {total}</span>{e.pergunta}</legend>
+        {e.multipla && <p class="fe-dica">Pode marcar mais de uma.</p>}
+        <div class="fe-opcoes">
+          {e.opcoes.map((o, k) => (
+            <label class="fe-op">
+              <input type={e.multipla ? 'checkbox' : 'radio'} name={e.campo} value={o} id={`${nome}-${e.campo}-${k}`} />
+              <span>{o}</span>
+            </label>
+          ))}
+        </div>
+        <div class="fe-nav">
+          {i > 0 && <button type="button" class="fe-voltar">Voltar</button>}
+          {e.multipla && <button type="button" class="fe-seguir">Continuar</button>}
+        </div>
+      </fieldset>
+    ))}
+
+    <fieldset class="fe-etapa fe-final" data-i={etapas.length} hidden>
+      <legend><span class="fe-num">{total} de {total}</span>Pra quem eu mando o diagnóstico?</legend>
+      <div class="fe-campos">
+        <label>Seu nome<input type="text" name="nome" autocomplete="name" required id={`${nome}-nome`} /></label>
+        <label>{empresaRotulo}<input type="text" name="empresa" autocomplete="organization" required id={`${nome}-empresa`} /></label>
+        <label>Cidade e estado<input type="text" name="cidade" placeholder="Ex.: Barueri/SP" required id={`${nome}-cidade`} /></label>
+        <label>WhatsApp com DDD<input type="tel" name="telefone" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required id={`${nome}-telefone`} /></label>
+      </div>
+      <button type="submit" class="fe-enviar">Quero meu diagnóstico grátis</button>
+      <p class="fe-erro" role="alert"></p>
+      <p class="fe-fino">Sem compromisso. Ao enviar, você autoriza a VIA Growth a falar com você por WhatsApp sobre o diagnóstico. <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
+      <div class="fe-nav"><button type="button" class="fe-voltar">Voltar</button></div>
+    </fieldset>
+  </form>
+  <div class="fe-ok" hidden role="status">
+    <h3>Recebi suas respostas.</h3>
+    <p>Vou montar o diagnóstico e te chamo no WhatsApp em até 5 minutos no horário comercial. Fora dele, no primeiro horário do dia seguinte.</p>
+  </div>
+</div>
+
+<style>
+  .fe { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px 24px 24px; box-shadow: 0 18px 50px rgba(7, 13, 28, 0.12); color: var(--ink); }
+  .fe-barra { height: 6px; background: #EDF0F5; border-radius: 3px; overflow: hidden; margin-bottom: 22px; }
+  .fe-barra span { display: block; height: 100%; width: 0; background: var(--ciano); transition: width .25s; }
+  .fe-hp { position: absolute; left: -9999px; }
+  fieldset { border: 0; min-width: 0; }
+  legend { font-weight: 800; font-size: 1.28rem; line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 16px; padding: 0; }
+  .fe-num { display: block; font-size: 0.8rem; font-weight: 600; color: var(--gray); margin-bottom: 6px; letter-spacing: 0; }
+  .fe-dica { color: var(--gray); font-size: 0.9rem; margin: -8px 0 12px; }
+  .fe-opcoes { display: grid; gap: 10px; }
+  .fe-op { display: flex; align-items: center; gap: 12px; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; cursor: pointer; font-weight: 600; font-size: 1rem; background: #fff; transition: border-color .15s, background .15s; }
+  .fe-op:hover { border-color: var(--ciano-ink); }
+  .fe-op input { width: 20px; height: 20px; accent-color: var(--ciano-ink); flex: none; }
+  .fe-op:has(input:checked) { border-color: var(--ciano-ink); background: #E6F7FB; }
+  .fe-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; }
+  .fe-voltar { background: none; border: 0; color: var(--gray); font: inherit; font-size: 0.95rem; cursor: pointer; padding: 8px 0; }
+  .fe-seguir, .fe-enviar { border: 0; border-radius: 999px; background: var(--ciano); color: var(--navy); font: inherit; font-weight: 800; font-size: 1.05rem; padding: 15px 26px; cursor: pointer; margin-left: auto; }
+  .fe-enviar { width: 100%; margin-top: 18px; font-size: 1.1rem; padding: 17px 24px; }
+  .fe-enviar[disabled] { opacity: .6; cursor: wait; }
+  .fe-campos { display: grid; gap: 12px; }
+  .fe-campos label { display: grid; gap: 6px; font-weight: 600; font-size: 0.92rem; }
+  .fe-campos input { font: inherit; font-size: 1rem; border: 1.5px solid var(--line); border-radius: 10px; padding: 13px 14px; width: 100%; }
+  .fe-campos input:focus { border-color: var(--ciano-ink); outline: none; }
+  .fe-erro { color: var(--erro); font-size: 0.92rem; margin-top: 10px; min-height: 1em; }
+  .fe-fino { color: var(--gray); font-size: 0.8rem; margin-top: 10px; line-height: 1.45; }
+  .fe-ok h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; }
+  .fe-ok p { color: var(--gray); }
+</style>
+
+<script is:inline>
+(function () {
+  document.querySelectorAll('.fe').forEach(function (raiz) {
+    var form = raiz.querySelector('form');
+    var etapas = [].slice.call(form.querySelectorAll('.fe-etapa'));
+    var prog = raiz.querySelector('#fe-prog');
+    var erro = form.querySelector('.fe-erro');
+    var bt = form.querySelector('.fe-enviar');
+    var evento = raiz.getAttribute('data-evento');
+    var atual = 0, comecou = false;
+    form.querySelector('.fe-utm').value = location.search.replace(/^\?/, '') || '(direto)';
+    form.querySelector('.fe-pagina').value = location.pathname;
+
+    function mostrar(i) {
+      etapas.forEach(function (f, k) { f.hidden = k !== i; });
+      atual = i;
+      if (prog) prog.style.width = Math.round((i / etapas.length) * 100) + '%';
+      var foco = etapas[i].querySelector('input:not([type=hidden])');
+      if (foco && i > 0) { try { foco.focus({ preventScroll: true }); } catch (e) {} }
+      var topo = raiz.getBoundingClientRect().top;
+      if (topo < 0) raiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function inicio() {
+      if (comecou) return; comecou = true;
+      window.dataLayer.push({ event: 'form_start', form_name: evento });
+    }
+    form.addEventListener('change', function (e) {
+      inicio();
+      var t = e.target;
+      if (t.type === 'radio') setTimeout(function () { mostrar(Math.min(atual + 1, etapas.length - 1)); }, 220);
+    });
+    form.addEventListener('click', function (e) {
+      if (e.target.classList.contains('fe-voltar')) mostrar(Math.max(0, atual - 1));
+      if (e.target.classList.contains('fe-seguir')) {
+        var marcado = etapas[atual].querySelector('input:checked');
+        if (!marcado) return;
+        mostrar(atual + 1);
+      }
+    });
+    function id() { return 'lead-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      erro.textContent = '';
+      var tel = (form.telefone.value || '').replace(/\D/g, '');
+      if (!form.nome.value.trim() || !form.empresa.value.trim() || !form.cidade.value.trim()) { erro.textContent = 'Preencha nome, empresa e cidade.'; return; }
+      if (tel.length < 10) { erro.textContent = 'Confere o WhatsApp com DDD.'; return; }
+      bt.setAttribute('disabled', ''); bt.textContent = 'Enviando...';
+      var fd = new FormData(form);
+      // checkbox com várias marcas vira uma linha só
+      var junto = new URLSearchParams();
+      var visto = {};
+      fd.forEach(function (v, k) { if (visto[k] !== undefined) { visto[k] += ', ' + v; } else { visto[k] = v; } });
+      Object.keys(visto).forEach(function (k) { junto.append(k, visto[k]); });
+      fetch(location.pathname, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: junto.toString() })
+        .then(function (r) {
+          if (!r.ok) throw new Error('http');
+          var eid = id();
+          window.dataLayer.push({ event: 'generate_lead', form_name: evento, event_id: eid });
+          if (window.fbq) window.fbq('track', 'Lead', { content_name: evento }, { eventID: eid });
+          form.hidden = true;
+          if (prog) prog.style.width = '100%';
+          raiz.querySelector('.fe-ok').hidden = false;
+        })
+        .catch(function () {
+          window.dataLayer.push({ event: 'form_error', form_name: evento });
+          erro.textContent = 'Não consegui enviar agora. Confere a conexão e toca em enviar de novo.';
+          bt.removeAttribute('disabled'); bt.textContent = 'Quero meu diagnóstico grátis';
+        });
+    });
+    mostrar(0);
+  });
+})();
+</script>

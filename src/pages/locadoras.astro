@@ -1,0 +1,99 @@
+---
+import Captacao from '../layouts/Captacao.astro';
+import PaginaCaptacao from '../components/PaginaCaptacao.astro';
+---
+<Captacao
+  titulo="Tráfego pago para locadoras de brinquedos e infláveis | VIA Growth"
+  descricao="Anúncio no Google e no Instagram pra quem procura pula-pula e inflável na sua cidade, página de reserva e CRM no WhatsApp. Peça o diagnóstico gratuito da sua locadora."
+>
+  <PaginaCaptacao
+    h1={['Tráfego pago', 'para locadoras de', 'infláveis e pula-pula']}
+    sub="A VIA Growth coloca sua locadora na frente das famílias que procuram brinquedo pra festa no Google e no Instagram, e organiza os pedidos de orçamento no WhatsApp pra nenhuma reserva escapar."
+    itens={[
+      'Anúncio no Google pra quem procura brinquedo pra festa na sua cidade',
+      'Página com seus brinquedos e botão de reserva',
+      'CRM no WhatsApp: resposta rápida e retorno pra quem pediu orçamento',
+      'Relatório de reservas por campanha, não só de clique',
+    ]}
+    buscasTitulo="Quanto se procura brinquedo pra festa no Google, todo mês"
+    buscas={[
+      ['aluguel de brinquedos infláveis', '4.400'],
+      ['aluguel de pula pula', '2.900'],
+      ['aluguel de cama elástica', '1.600'],
+      ['locação de brinquedos para festa', '1.300'],
+      ['aluguel de mesas e cadeiras', '9.900'],
+    ]}
+    buscasNota="Buscas por mês no Brasil, média de nov/2025 a out/2026. Fonte: Planejador de Palavras-chave do Google. Em dezembro, 'aluguel de mesas e cadeiras' passa de 22 mil buscas."
+    diagTitulo="O que vem no diagnóstico da sua locadora"
+    diag={[
+      ['Procura na sua cidade', 'Quantas famílias pesquisam pula-pula, inflável e cama elástica na sua região, mês a mês.'],
+      ['Quem aparece pra essas famílias', 'Quais locadoras anunciam aí hoje, no Google e no Instagram, e com qual oferta.'],
+      ['Quanto custa estar lá', 'A verba mínima pra sua locadora aparecer nas buscas da sua cidade e quantas reservas dá pra esperar.'],
+    ]}
+    form={{
+      nome: 'locadoras',
+      evento: 'lead_locadoras',
+      empresaRotulo: 'Nome da locadora',
+      etapas: [
+        { campo: 'itens', pergunta: 'Quantos brinquedos e itens você tem pra alugar?', opcoes: ['Até 10', '11 a 30', '31 a 60', 'Mais de 60'] },
+        { campo: 'aluga', pergunta: 'O que você aluga?', multipla: true, opcoes: ['Infláveis', 'Pula-pula e cama elástica', 'Mesas e cadeiras', 'Recreação e monitores', 'Outros itens de festa'] },
+        { campo: 'origem_clientes', pergunta: 'De onde vem o cliente hoje?', multipla: true, opcoes: ['Indicação', 'Instagram', 'Google', 'Marketplace e OLX', 'Grupos de WhatsApp'] },
+        { campo: 'desafio', pergunta: 'O que mais trava hoje?', opcoes: ['Agenda com fim de semana vazio', 'Dependo de indicação', 'Cliente só pergunta o preço e some', 'Demoro pra responder', 'Já anuncio e não dá retorno'] },
+        { campo: 'prazo', pergunta: 'Quando você quer resolver isso?', opcoes: ['Agora, antes das férias', 'Em janeiro', 'Nos próximos 3 meses', 'Só estou pesquisando'] },
+      ],
+    }}
+    perguntas={[
+      ['Quanto custa?', 'Depende da cidade e de quantos brinquedos você quer encher na agenda. No diagnóstico eu te mostro a verba mínima pra sua região, sem compromisso.'],
+      ['Funciona pra locadora pequena?', 'Funciona. O anúncio no Google aparece pra quem já está procurando brinquedo pra festa perto de você, então cada real vai pra quem tem intenção de alugar.'],
+      ['Atendem minha cidade?', 'Sim. A gente trabalha à distância com locadoras de qualquer lugar do Brasil.'],
+    ]}
+    foto="/robson.jpg"
+    fotoAlt="Robson Silva"
+  >
+    <section class="conta">
+      <div class="wrap conta-grid">
+        <div>
+          <h2>Quanto custa o brinquedo guardado no fim de semana</h2>
+          <p class="conta-txt">Faça a conta com os seus números. O brinquedo parado continua com parcela, manutenção e depósito no custo do mês.</p>
+          <div class="conta-campos">
+            <label>Brinquedos sem reserva num fim de semana<input id="c-qtd" type="number" min="0" value="3" inputmode="numeric" /></label>
+            <label>Valor médio da diária (R$)<input id="c-valor" type="number" min="0" value="250" inputmode="numeric" /></label>
+            <label>Fins de semana no mês<input id="c-fds" type="number" min="1" max="5" value="4" inputmode="numeric" /></label>
+          </div>
+        </div>
+        <div class="conta-res" aria-live="polite">
+          <span>Deixa de entrar por mês</span>
+          <strong id="c-res">R$ 3.000</strong>
+          <small>Exemplo com números que você escolhe. Não é previsão nem garantia de faturamento.</small>
+        </div>
+      </div>
+    </section>
+  </PaginaCaptacao>
+</Captacao>
+
+<style>
+  .conta { background: var(--navy); color: #fff; padding: 56px 0; }
+  .conta-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; }
+  .conta-txt { color: #C9D3E6; margin-top: 12px; max-width: 56ch; }
+  .conta-campos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+  .conta-campos label { display: grid; gap: 6px; font-size: 0.88rem; color: #C9D3E6; font-weight: 600; }
+  .conta-campos input { font: inherit; font-size: 1.1rem; font-weight: 700; background: #0E1730; color: #fff; border: 1.5px solid #24345A; border-radius: 10px; padding: 12px 14px; width: 100%; }
+  .conta-res { background: #0E1730; border: 1.5px solid #22D3EE; border-radius: 16px; padding: 26px; display: grid; gap: 6px; }
+  .conta-res span { color: #C9D3E6; font-weight: 600; }
+  .conta-res strong { font-family: 'Anton', 'Inter', sans-serif; font-weight: 400; font-size: 3.4rem; color: #22D3EE; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .conta-res small { color: #9DA9C0; }
+  @media (max-width: 900px) { .conta-grid { grid-template-columns: 1fr; } .conta-campos { grid-template-columns: 1fr; } }
+</style>
+
+<script is:inline>
+(function () {
+  var q = document.getElementById('c-qtd'), v = document.getElementById('c-valor'), f = document.getElementById('c-fds'), r = document.getElementById('c-res');
+  if (!q) return;
+  function calc() {
+    var total = (+q.value || 0) * (+v.value || 0) * (+f.value || 0);
+    r.textContent = 'R$ ' + total.toLocaleString('pt-BR');
+  }
+  [q, v, f].forEach(function (el) { el.addEventListener('input', calc); });
+  calc();
+})();
+</script>

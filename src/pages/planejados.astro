@@ -1,0 +1,54 @@
+---
+import Captacao from '../layouts/Captacao.astro';
+import PaginaCaptacao from '../components/PaginaCaptacao.astro';
+---
+<Captacao
+  titulo="Tráfego pago para lojas de móveis planejados | VIA Growth"
+  descricao="Anúncio no Instagram e no Google, página que pede orçamento e CRM com o WhatsApp da loja. Peça o diagnóstico gratuito da sua loja de planejados."
+>
+  <PaginaCaptacao
+    h1={['Tráfego pago', 'para lojas de', 'móveis planejados']}
+    sub="A VIA Growth coloca sua loja na frente de quem já procura planejados no Instagram e no Google, organiza o atendimento no CRM e te mostra toda segunda quanto virou orçamento, visita e venda."
+    itens={[
+      'Anúncio no Instagram e no Google pra sua cidade',
+      'Página que pede orçamento com as perguntas certas',
+      'CRM ligado ao WhatsApp da loja: nenhum cliente esquecido',
+      'Relatório toda segunda com orçamentos, visitas e vendas',
+    ]}
+    buscasTitulo="Quanto se procura planejados no Google, todo mês"
+    buscas={[
+      ['móveis planejados', '74.000'],
+      ['cozinha planejada', '74.000'],
+      ['armário planejado', '8.100'],
+      ['loja de móveis planejados', '2.900'],
+      ['móveis planejados perto de mim', '2.400'],
+    ]}
+    buscasNota="Buscas por mês no Brasil, média de nov/2025 a out/2026. Fonte: Planejador de Palavras-chave do Google. Em janeiro, 'móveis planejados' chega a 90.500 buscas, o topo do ano."
+    diagTitulo="O que vem no diagnóstico da sua loja"
+    diag={[
+      ['Cliente oculto', 'Peço orçamento no WhatsApp da sua loja como se fosse cliente e meço quanto tempo levam pra responder e se alguém me chama de novo depois.'],
+      ['Procura na sua cidade', 'Quantas pessoas pesquisam planejados na sua região e quem aparece pra elas hoje.'],
+      ['Concorrentes da região', 'Quem anuncia perto de você, há quanto tempo e com qual oferta, com o link de cada anúncio.'],
+    ]}
+    form={{
+      nome: 'planejados',
+      evento: 'lead_planejados',
+      empresaRotulo: 'Nome da loja',
+      etapas: [
+        { campo: 'cargo', pergunta: 'Você é o quê na loja?', opcoes: ['Dono ou sócio', 'Gerente comercial', 'Outro cargo'] },
+        { campo: 'lojas', pergunta: 'Quantas lojas com showroom vocês têm?', opcoes: ['1 loja', '2 ou 3 lojas', '4 ou mais', 'Ainda não tenho showroom'] },
+        { campo: 'equipe', pergunta: 'Quantos projetistas e vendedores?', opcoes: ['Só eu', '2 ou 3', '4 a 6', '7 ou mais'] },
+        { campo: 'origem_clientes', pergunta: 'De onde vem o cliente hoje?', multipla: true, opcoes: ['Indicação', 'Arquitetos', 'Instagram', 'Anúncio pago', 'Movimento da loja'] },
+        { campo: 'desafio', pergunta: 'O que mais trava a venda hoje?', opcoes: ['Pouco cliente novo', 'Cliente some depois do orçamento', 'Demora pra responder no WhatsApp', 'Não sei de onde vem a venda', 'Já tenho agência e não vejo resultado'] },
+        { campo: 'prazo', pergunta: 'Quando você quer resolver isso?', opcoes: ['Agora, em dezembro', 'Em janeiro', 'Nos próximos 3 meses', 'Só estou pesquisando'] },
+      ],
+    }}
+    perguntas={[
+      ['Quanto custa?', 'Depende do tamanho da loja e da região. No diagnóstico eu te mostro o investimento certo pra sua cidade, sem compromisso.'],
+      ['Vocês fazem só o anúncio?', 'Não. Anúncio sem atendimento não fecha venda. A gente cuida do tráfego pago, da página, do CRM e do roteiro de atendimento, e o seu time fecha a venda com a gente do lado.'],
+      ['Atendem minha cidade?', 'Sim. A gente trabalha à distância com lojas de qualquer lugar do Brasil, com relatório toda segunda e reunião todo mês.'],
+    ]}
+    foto="/robson.jpg"
+    fotoAlt="Robson Silva"
+  />
+</Captacao>

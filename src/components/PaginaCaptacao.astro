@@ -1,0 +1,130 @@
+---
+// Corpo comum das páginas de captação por nicho. Conteúdo entra por props; estrutura igual.
+import FormEtapas from './FormEtapas.astro';
+
+interface Props {
+  h1: [string, string, string];      // 3 linhas do título (a 3ª em ciano), espelha o anúncio
+  sub: string;
+  itens: string[];                    // o que a VIA Growth faz, em 4 linhas
+  buscasTitulo: string;
+  buscas: [string, string][];
+  buscasNota: string;
+  diagTitulo: string;
+  diag: [string, string][];           // [título, texto]
+  form: { nome: string; evento: string; empresaRotulo: string; etapas: { campo: string; pergunta: string; opcoes: string[]; multipla?: boolean }[] };
+  perguntas: [string, string][];
+  foto: string;
+  fotoAlt: string;
+}
+const p = Astro.props;
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <h1><span>{p.h1[0]}</span> <span>{p.h1[1]}</span> <span class="c">{p.h1[2]}</span></h1>
+      <p class="sub">{p.sub}</p>
+      <ul class="itens">{p.itens.map((i) => <li>{i}</li>)}</ul>
+      <p class="nota">O diagnóstico é gratuito e fica com você, contratando ou não.</p>
+    </div>
+    <div class="hero-form" id="form">
+      <FormEtapas nome={p.form.nome} evento={p.form.evento} empresaRotulo={p.form.empresaRotulo} etapas={p.form.etapas} />
+    </div>
+  </div>
+</section>
+
+<section class="buscas">
+  <div class="wrap">
+    <h2>{p.buscasTitulo}</h2>
+    <ul class="lista-buscas">
+      {p.buscas.map(([t, v]) => <li><span class="lupa" aria-hidden="true"></span><span class="t">{t}</span><span class="v">{v}</span></li>)}
+    </ul>
+    <p class="fonte">{p.buscasNota}</p>
+  </div>
+</section>
+
+<slot />
+
+<section class="diag">
+  <div class="wrap diag-grid">
+    <div>
+      <h2>{p.diagTitulo}</h2>
+      <p class="lede">Entregue numa conversa de 30 minutos, direto com o Robson.</p>
+      <a class="bt" href="#form" data-cta="diagnostico">Quero meu diagnóstico grátis</a>
+    </div>
+    <ul class="diag-lista">
+      {p.diag.map(([t, x]) => <li><h3>{t}</h3><p>{x}</p></li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="quem">
+  <div class="wrap quem-grid">
+    <img src="/robson.jpg" alt="Robson Silva, fundador da VIA Growth" width="900" height="900" decoding="async" />
+    <div>
+      <h2>Quem cuida da sua conta</h2>
+      <p>Sou o Robson Silva, fundador da VIA Growth. Trabalhei com performance em grandes grupos e hoje cuido do tráfego pago, do atendimento e do CRM de negócios que vendem com atendimento.</p>
+      <p>Somando as contas que a VIA Growth gerencia: mais de <strong>32 mil contatos</strong> gerados e <strong>R$ 18 milhões</strong> em vendas.</p>
+      <p class="destaque">Você fala direto comigo, sem intermediário.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap estreito">
+    <h2>Perguntas</h2>
+    {p.perguntas.map(([q, r]) => <details><summary>{q}</summary><p>{r}</p></details>)}
+    <a class="bt" href="#form" data-cta="faq">Quero meu diagnóstico grátis</a>
+  </div>
+</section>
+
+<style>
+  .hero { background: radial-gradient(1200px 600px at 85% -10%, #12305A 0%, transparent 60%), var(--navy); color: #fff; padding: 48px 0 64px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: start; }
+  .hero-txt { min-width: 0; padding-top: 8px; }
+  h1 { font-family: 'Anton', 'Inter', sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.005em; font-size: clamp(2.6rem, 6.2vw, 4.6rem); line-height: 1.02; }
+  h1 span { display: block; }
+  h1 .c { color: var(--ciano); }
+  .sub { font-size: 1.15rem; color: #D5DDEB; margin-top: 18px; max-width: 54ch; }
+  .itens { list-style: none; display: grid; gap: 10px; margin-top: 24px; }
+  .itens li { padding-left: 30px; position: relative; color: #E8EDF6; font-weight: 500; }
+  .itens li::before { content: ""; position: absolute; left: 0; top: 0.35em; width: 18px; height: 10px; border-left: 3px solid var(--ciano); border-bottom: 3px solid var(--ciano); transform: rotate(-45deg); }
+  .nota { margin-top: 22px; font-size: 0.9rem; color: #9DA9C0; }
+  .hero-form { min-width: 0; scroll-margin-top: 16px; }
+  .buscas { padding: 64px 0; }
+  .lista-buscas { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 24px; }
+  .lista-buscas li { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 14px 20px; }
+  .lupa { width: 16px; height: 16px; border: 3px solid #5F6368; border-radius: 50%; position: relative; flex: none; }
+  .lupa::after { content: ""; position: absolute; width: 3px; height: 8px; background: #5F6368; right: -5px; bottom: -7px; transform: rotate(-45deg); }
+  .lista-buscas .t { flex: 1; min-width: 0; font-weight: 500; }
+  .lista-buscas .v { font-weight: 800; color: var(--ciano-ink); font-variant-numeric: tabular-nums; }
+  .fonte { color: var(--gray); font-size: 0.85rem; margin-top: 14px; max-width: 80ch; }
+  .diag { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 64px 0; }
+  .diag-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; }
+  .lede { color: var(--gray); margin-top: 12px; font-size: 1.08rem; }
+  .diag-lista { list-style: none; display: grid; gap: 18px; }
+  .diag-lista li { border-left: 3px solid var(--ciano); padding-left: 18px; }
+  .diag-lista h3 { font-size: 1.12rem; font-weight: 800; margin-bottom: 4px; }
+  .diag-lista p { color: var(--gray); }
+  .bt { display: inline-block; margin-top: 24px; background: var(--ciano); color: var(--navy); font-weight: 800; text-decoration: none; border-radius: 999px; padding: 15px 26px; }
+  .quem { padding: 64px 0; }
+  .quem-grid { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: center; }
+  .quem img { border-radius: 16px; aspect-ratio: 1; object-fit: cover; }
+  .quem p { margin-top: 12px; max-width: 60ch; }
+  .destaque { font-weight: 700; }
+  .faq { padding: 8px 0 72px; }
+  .estreito { max-width: 760px; }
+  .faq h2 { margin-bottom: 18px; }
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  summary { font-weight: 700; cursor: pointer; }
+  details p { color: var(--gray); margin-top: 8px; }
+  @media (max-width: 900px) {
+    .hero { padding: 28px 0 40px; }
+    .hero-grid, .diag-grid { grid-template-columns: 1fr; gap: 28px; }
+    .quem-grid { grid-template-columns: 1fr; }
+    .quem img { max-width: 220px; }
+  }
+  @media (max-width: 600px) {
+    .itens, .nota { display: none; }
+    .sub { font-size: 1.05rem; }
+  }
+</style>
