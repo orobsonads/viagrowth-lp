@@ -29,6 +29,7 @@ interface Props {
   diagLede: string;
   diag: Par[];
   paraQuem: { sim: string[]; nao: string[] };
+  quem: string[];                     // parágrafos do "Sobre a VIA Growth" (cada nicho com o seu)
   perguntas: Par[];
   finalTitulo: string;
   finalTexto: string;
@@ -139,12 +140,13 @@ const p = Astro.props;
 
 <section class="quem">
   <div class="wrap quem-grid">
-    <img src="/robson.jpg" alt="Robson Silva, fundador da VIA Growth" width="900" height="900" loading="lazy" decoding="async" />
+    <figure>
+      <img src="/robson.jpg" alt="Robson Silva, fundador da VIA Growth" width="900" height="900" loading="lazy" decoding="async" />
+      <figcaption>Robson Silva, fundador da VIA Growth</figcaption>
+    </figure>
     <div>
-      <h2>Quem está por trás</h2>
-      <p>A VIA Growth é do Robson Silva, que trabalhou com performance em grandes grupos e hoje cuida do tráfego pago, do atendimento e do CRM de negócios que vendem com atendimento.</p>
-      <p>Somando as contas que a VIA Growth gerencia: mais de <strong>32 mil contatos</strong> gerados e <strong>R$ 18 milhões</strong> em vendas.</p>
-      <p>O CRM que os clientes usam, o V.I.A Motriz, é da própria VIA Growth: a venda que acontece na loja volta pro anúncio, e a verba vai pra onde está vendendo.</p>
+      <h2>Sobre a VIA Growth</h2>
+      {p.quem.map((t) => <p set:html={t} />)}
     </div>
   </div>
 </section>
@@ -247,6 +249,7 @@ const p = Astro.props;
   .quem { padding: 24px 0 72px; }
   .quem-grid { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: center; }
   .quem img { border-radius: 16px; aspect-ratio: 1; object-fit: cover; }
+  .quem figcaption { color: var(--gray); font-size: 0.85rem; margin-top: 8px; }
   .quem p { margin-top: 12px; max-width: 64ch; }
 
   .faq { background: #fff; border-top: 1px solid var(--line); padding: 64px 0 72px; }
