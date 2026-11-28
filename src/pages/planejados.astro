@@ -15,22 +15,7 @@ import PaginaCaptacao from '../components/PaginaCaptacao.astro';
       'CRM ligado ao WhatsApp da loja: nenhum cliente esquecido',
       'Relatório toda segunda com orçamentos, visitas e vendas',
     ]}
-    buscasTitulo="Quanto se procura planejados no Google, todo mês"
-    buscas={[
-      ['móveis planejados', '74.000'],
-      ['cozinha planejada', '74.000'],
-      ['armário planejado', '8.100'],
-      ['loja de móveis planejados', '2.900'],
-      ['móveis planejados perto de mim', '2.400'],
-    ]}
-    buscasNota="Buscas por mês no Brasil, média de nov/2025 a out/2026. Fonte: Planejador de Palavras-chave do Google. Em janeiro, 'móveis planejados' chega a 90.500 buscas, o topo do ano."
-    diagTitulo="O que vem no diagnóstico da sua loja"
-    diagLede="Uma pesquisa de mercado feita pra sua loja, entregue numa conversa de 30 minutos, com os prints e os links."
-    diag={[
-      ['O que os grandes lojistas estão fazendo', 'Os anúncios que as lojas que mais vendem estão rodando agora, na Biblioteca de Anúncios da Meta e na Central de Transparência do Google: oferta, formato e há quanto tempo cada um está no ar.'],
-      ['Procura na sua cidade', 'Quantas pessoas pesquisam planejados na sua região, mês a mês, e quem aparece pra elas hoje.'],
-      ['Concorrentes da sua região', 'Quem anuncia perto de você e com qual oferta, e onde está a brecha pra sua loja.'],
-    ]}
+    fundo="/captacao/planejados-hero.jpg"
     form={{
       nome: 'planejados',
       evento: 'lead_planejados',
@@ -46,13 +31,89 @@ import PaginaCaptacao from '../components/PaginaCaptacao.astro';
         { campo: 'cargo', pergunta: 'E qual é o seu papel na loja?', opcoes: ['Dono ou sócio', 'Gerente comercial', 'Outro'] },
       ],
     }}
+    prova={[
+      ['+32 mil', 'contatos gerados nas contas que a VIA Growth gerencia'],
+      ['R$ 18 mi', 'em vendas somando essas contas'],
+      ['Toda segunda', 'relatório com orçamentos, visitas e vendas da semana'],
+    ]}
+    doresTitulo="Por que a loja investe em anúncio e a venda não vem"
+    doresLede="Quase nunca é só o anúncio. O problema costuma estar no que acontece entre o clique e o contrato assinado."
+    dores={[
+      ['Depende de indicação e de arquiteto', 'Mês bom quando a indicação aparece, mês fraco quando ela some. Assim não dá pra planejar equipe nem caixa.'],
+      ['Cliente pede orçamento e some', 'O projeto vai pro WhatsApp e ninguém chama de novo. A venda que você pagou pra gerar esfria na conversa.'],
+      ['Demora pra responder', 'Quem pede orçamento de planejado conversa com três ou quatro lojas ao mesmo tempo. A que responde primeiro sai na frente.'],
+      ['Agência que entrega clique, não venda', 'Relatório cheio de alcance e curtida, e ninguém sabe dizer quantas visitas e vendas vieram do anúncio.'],
+      ['Cada vendedor atende de um jeito', 'Sem roteiro e sem CRM, o resultado depende de quem pegou o contato e de como estava o dia.'],
+      ['Anúncio igual ao de todo mundo', 'Foto de cozinha com "consulte condições" não diferencia a sua loja da concorrente da mesma avenida.'],
+    ]}
+    buscasTitulo="Quanto se procura planejados no Google, todo mês"
+    buscas={[
+      ['móveis planejados', '74.000'],
+      ['cozinha planejada', '74.000'],
+      ['armário planejado', '8.100'],
+      ['loja de móveis planejados', '2.900'],
+      ['móveis planejados perto de mim', '2.400'],
+    ]}
+    buscasNota="Buscas por mês no Brasil, média de nov/2025 a out/2026. Fonte: Planejador de Palavras-chave do Google. Em janeiro, 'móveis planejados' chega a 90.500 buscas, o topo do ano."
+    passosTitulo="Como funciona"
+    passos={[
+      ['Diagnóstico e pesquisa de mercado', 'Antes de anunciar, a gente olha a procura na sua cidade, o que os concorrentes estão rodando e onde a sua loja perde cliente hoje.'],
+      ['Página e anúncios no ar', 'Anúncios no Instagram e no Google pra sua região e uma página que pede orçamento com as perguntas certas, na cara da sua loja.'],
+      ['CRM ligado ao WhatsApp', 'Todo contato cai no V.I.A Motriz com a origem do anúncio. Sua equipe recebe roteiro de atendimento e retorno programado pra nenhum orçamento ficar sem resposta.'],
+      ['Relatório toda segunda', 'Orçamentos, visitas e vendas da semana, por campanha. A verba vai pra onde está vendendo, não pra onde tem mais clique.'],
+      ['Reunião todo mês', 'O resultado do mês, o que funcionou, o que muda e o próximo passo, com a sua equipe junto.'],
+    ]}
+    fotoMeio="/captacao/planejados-meio.jpg"
+    fotoMeioAlt="Closet planejado com prateleiras e gaveteiro"
+    entregasTitulo="O que entra no trabalho"
+    entregas={[
+      'Anúncios no Instagram, no Facebook e no Google pra sua região',
+      'Criativos novos com as fotos e os projetos da sua loja',
+      'Página de captação com formulário de qualificação',
+      'CRM V.I.A Motriz com o WhatsApp da loja',
+      'Roteiro de atendimento e retorno pro seu time',
+      'A venda que acontece na loja volta pro anúncio',
+      'Relatório toda segunda-feira',
+      'Reunião de resultado todo mês',
+    ]}
+    comparacao={[
+      ['Entrega clique, alcance e curtida', 'Mede orçamento, visita e venda de cada campanha'],
+      ['O contato cai no WhatsApp e se perde', 'CRM com origem do anúncio, roteiro e retorno programado'],
+      ['Relatório quando alguém pede', 'Relatório toda segunda, sem você precisar cobrar'],
+      ['Anúncio genérico, igual pra qualquer negócio', 'Feito pra loja de planejados: projeto, showroom, casa completa'],
+      ['Otimiza pelo custo do contato', 'Otimiza pela venda que aconteceu na loja'],
+    ]}
+    diagTitulo="O que vem no diagnóstico da sua loja"
+    diagLede="Uma pesquisa de mercado feita pra sua loja, entregue numa conversa de 30 minutos, com os prints e os links."
+    diag={[
+      ['O que os grandes lojistas estão fazendo', 'Os anúncios que as lojas que mais vendem estão rodando agora, na Biblioteca de Anúncios da Meta e na Central de Transparência do Google: oferta, formato e há quanto tempo cada um está no ar.'],
+      ['Procura na sua cidade', 'Quantas pessoas pesquisam planejados na sua região, mês a mês, e quem aparece pra elas hoje.'],
+      ['Concorrentes da sua região', 'Quem anuncia perto de você e com qual oferta, e onde está a brecha pra sua loja.'],
+    ]}
+    paraQuem={{
+      sim: [
+        'Tem loja de planejados ou marcenaria com projeto sob medida',
+        'Quer depender menos de indicação e de arquiteto',
+        'Tem quem responda o WhatsApp da loja no mesmo dia',
+        'Quer saber quanto cada real de anúncio virou em venda',
+      ],
+      nao: [
+        'Procura só alguém pra impulsionar post',
+        'Não tem quem atenda os contatos que chegarem',
+        'Quer resultado sem mexer em nada no atendimento',
+        'Quer comprar lead pelo preço mais baixo do mercado',
+      ],
+    }}
     perguntas={[
-      ['Quanto custa?', 'Depende do tamanho da loja e da região. No diagnóstico eu te mostro o investimento certo pra sua cidade, sem compromisso.'],
+      ['Quanto custa?', 'Depende do tamanho da loja, da região e dos canais. No diagnóstico eu mostro o investimento certo pra sua cidade, sem compromisso.'],
+      ['Quanto preciso investir em anúncio?', 'A verba de anúncio é sua e vai direto pra Meta e pro Google. No diagnóstico a gente indica o mínimo pra sua região dar resultado sem desperdiçar dinheiro.'],
+      ['Em quanto tempo aparecem os primeiros contatos?', 'Uma campanha bem montada começa a trazer contatos nos primeiros dias. O resultado melhora a partir do segundo mês, quando já tem dado de venda pra ajustar.'],
       ['Vocês fazem só o anúncio?', 'Não. Anúncio sem atendimento não fecha venda. A gente cuida do tráfego pago, da página, do CRM e do roteiro de atendimento, e o seu time fecha a venda com a gente do lado.'],
+      ['Preciso ter site e Instagram prontos?', 'Não. A gente monta a página de captação e orienta o perfil. Você manda as fotos e os projetos da loja.'],
+      ['Já tenho agência. O diagnóstico serve pra mim?', 'Serve. A pesquisa de mercado mostra o que os concorrentes estão fazendo e onde está a brecha, e você compara com o que recebe hoje.'],
       ['Atendem minha cidade?', 'Sim. A gente trabalha à distância com lojas de qualquer lugar do Brasil, com relatório toda segunda e reunião todo mês.'],
     ]}
-    fundo="/captacao/planejados-hero.jpg"
-    foto="/robson.jpg"
-    fotoAlt="Robson Silva"
+    finalTitulo="Janeiro é o mês com mais procura por planejados no Google."
+    finalTexto="Peça o diagnóstico agora e entre em janeiro com a pesquisa de mercado da sua região e o plano pronto."
   />
 </Captacao>

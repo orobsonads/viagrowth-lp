@@ -15,22 +15,7 @@ import PaginaCaptacao from '../components/PaginaCaptacao.astro';
       'CRM no WhatsApp: resposta rápida e retorno pra quem pediu orçamento',
       'Relatório de reservas por campanha, não só de clique',
     ]}
-    buscasTitulo="Quanto se procura brinquedo pra festa no Google, todo mês"
-    buscas={[
-      ['aluguel de brinquedos infláveis', '4.400'],
-      ['aluguel de pula pula', '2.900'],
-      ['aluguel de cama elástica', '1.600'],
-      ['locação de brinquedos para festa', '1.300'],
-      ['aluguel de mesas e cadeiras', '9.900'],
-    ]}
-    buscasNota="Buscas por mês no Brasil, média de nov/2025 a out/2026. Fonte: Planejador de Palavras-chave do Google. Em dezembro, 'aluguel de mesas e cadeiras' passa de 22 mil buscas."
-    diagTitulo="O que vem no diagnóstico da sua locadora"
-    diagLede="Uma pesquisa de mercado feita pra sua locadora, entregue numa conversa de 30 minutos, com os prints e os links."
-    diag={[
-      ['Procura na sua cidade', 'Quantas famílias pesquisam pula-pula, inflável e cama elástica na sua região, mês a mês.'],
-      ['Quem aparece pra essas famílias', 'Quais locadoras anunciam aí hoje, no Google e no Instagram, e com qual oferta.'],
-      ['Quanto custa estar lá', 'A verba mínima pra sua locadora aparecer nas buscas da sua cidade e quantas reservas dá pra esperar.'],
-    ]}
+    fundo="/captacao/locadoras-hero.jpg"
     form={{
       nome: 'locadoras',
       evento: 'lead_locadoras',
@@ -45,14 +30,87 @@ import PaginaCaptacao from '../components/PaginaCaptacao.astro';
         { campo: 'prazo', pergunta: 'Quando você quer resolver isso?', opcoes: ['Agora, antes das férias', 'Em janeiro', 'Nos próximos 3 meses', 'Só estou pesquisando'] },
       ],
     }}
+    prova={[
+      ['+32 mil', 'contatos gerados nas contas que a VIA Growth gerencia'],
+      ['R$ 18 mi', 'em vendas somando essas contas'],
+      ['Toda semana', 'relatório de pedidos e reservas por campanha'],
+    ]}
+    doresTitulo="Onde a locadora perde reserva sem perceber"
+    doresLede="Brinquedo bom não falta. O que falta é ser encontrado na hora em que a família procura e responder antes da outra locadora."
+    dores={[
+      ['Fim de semana com brinquedo guardado', 'O sábado que passou sem reserva não volta, e a parcela, a manutenção e o depósito continuam no custo do mês.'],
+      ['Depende de indicação', 'Cliente antigo e boca a boca seguram o mês até o dia em que não seguram mais.'],
+      ['Cliente só pergunta o preço e some', 'Sem foto boa, sem página e sem retorno, a mãe compara só o valor e fecha com quem respondeu melhor.'],
+      ['Demora pra responder', 'Quem pede orçamento de festa manda mensagem pra várias locadoras ao mesmo tempo. A primeira que responde leva.'],
+      ['Mês cheio, mês vazio', 'Dezembro e as férias lotam, depois a agenda esvazia. Sem anúncio, o movimento fica na mão da sorte.'],
+      ['Não sabe de onde veio a reserva', 'Instagram, indicação, Google: sem medir, não dá pra saber onde vale colocar dinheiro.'],
+    ]}
+    buscasTitulo="Quanto se procura brinquedo pra festa no Google, todo mês"
+    buscas={[
+      ['aluguel de brinquedos infláveis', '4.400'],
+      ['aluguel de pula pula', '2.900'],
+      ['aluguel de cama elástica', '1.600'],
+      ['locação de brinquedos para festa', '1.300'],
+      ['aluguel de mesas e cadeiras', '9.900'],
+    ]}
+    buscasNota="Buscas por mês no Brasil, média de nov/2025 a out/2026. Fonte: Planejador de Palavras-chave do Google. Em dezembro, 'aluguel de mesas e cadeiras' passa de 22 mil buscas."
+    passosTitulo="Como funciona"
+    passos={[
+      ['Diagnóstico e pesquisa de mercado', 'Quantas famílias procuram brinquedo pra festa na sua cidade, quem aparece pra elas e quanto custa estar lá.'],
+      ['Anúncio no Google e no Instagram', 'Sua locadora aparece pra quem pesquisa aluguel de pula-pula, de inflável e de cama elástica na sua região.'],
+      ['Página com seus brinquedos', 'Foto, tamanho e botão de reserva de cada brinquedo, pra mãe pedir orçamento já sabendo o que quer.'],
+      ['WhatsApp organizado no CRM', 'Todo pedido de orçamento com a origem, resposta rápida e retorno pra quem pediu e não fechou.'],
+      ['Relatório de reservas', 'Quantos pedidos e reservas vieram de cada campanha, pra verba ir onde está trazendo festa.'],
+    ]}
+    fotoMeio="/captacao/locadoras-meio.jpg"
+    fotoMeioAlt="Tobogã inflável laranja montado ao ar livre"
+    entregasTitulo="O que entra no trabalho"
+    entregas={[
+      'Campanhas no Google pra quem procura brinquedo pra festa na sua cidade',
+      'Anúncios no Instagram e no Facebook pra sua região',
+      'Página com seus brinquedos e botão de reserva',
+      'CRM com o WhatsApp da locadora',
+      'Resposta rápida e retorno pra quem pediu orçamento',
+      'Campanha ajustada pelos brinquedos que mais saem',
+      'Calendário de festas: férias, Natal, Dia das Crianças',
+      'Relatório de pedidos e reservas por campanha',
+    ]}
+    comparacao={[
+      ['Post impulsionado pra qualquer pessoa', 'Anúncio pra quem pesquisa brinquedo pra festa na sua cidade'],
+      ['Pedido de orçamento perdido no WhatsApp', 'CRM com resposta rápida e retorno pra quem não fechou'],
+      ['Relatório de curtida e alcance', 'Relatório de pedidos e reservas por campanha'],
+      ['O mesmo anúncio o ano inteiro', 'Campanha ajustada ao calendário de festas'],
+    ]}
+    diagTitulo="O que vem no diagnóstico da sua locadora"
+    diagLede="Uma pesquisa de mercado feita pra sua locadora, entregue numa conversa de 30 minutos, com os prints e os links."
+    diag={[
+      ['Procura na sua cidade', 'Quantas famílias pesquisam pula-pula, inflável e cama elástica na sua região, mês a mês.'],
+      ['Quem aparece pra essas famílias', 'Quais locadoras anunciam aí hoje, no Google e no Instagram, e com qual oferta.'],
+      ['Quanto custa estar lá', 'A verba mínima pra sua locadora aparecer nas buscas da sua cidade e quantos pedidos dá pra esperar.'],
+    ]}
+    paraQuem={{
+      sim: [
+        'Tem locadora de infláveis, pula-pula ou brinquedos pra festa',
+        'Tem brinquedo parado em fim de semana e quer encher a agenda',
+        'Responde o WhatsApp no mesmo dia',
+        'Quer saber de onde vem cada reserva',
+      ],
+      nao: [
+        'Quer só ganhar seguidor no Instagram',
+        'Não consegue atender os pedidos que chegarem',
+        'Quer aparecer no Google sem investir em anúncio',
+      ],
+    }}
     perguntas={[
-      ['Quanto custa?', 'Depende da cidade e de quantos brinquedos você quer encher na agenda. No diagnóstico eu te mostro a verba mínima pra sua região, sem compromisso.'],
+      ['Quanto custa?', 'Depende da cidade e de quantos brinquedos você quer encher na agenda. No diagnóstico eu te mostro o investimento pra sua região, sem compromisso.'],
+      ['Quanto preciso investir em anúncio?', 'A verba de anúncio é sua e vai direto pro Google e pra Meta. No diagnóstico eu indico o mínimo pra sua cidade dar resultado.'],
       ['Funciona pra locadora pequena?', 'Funciona. O anúncio no Google aparece pra quem já está procurando brinquedo pra festa perto de você, então cada real vai pra quem tem intenção de alugar.'],
+      ['Em quanto tempo chegam os primeiros pedidos?', 'Anúncio de pesquisa começa a trazer pedido nos primeiros dias. O resultado melhora quando a gente vê quais brinquedos e bairros respondem melhor.'],
+      ['Preciso ter site?', 'Não. A gente monta a página com os seus brinquedos. Você manda as fotos e os valores.'],
       ['Atendem minha cidade?', 'Sim. A gente trabalha à distância com locadoras de qualquer lugar do Brasil.'],
     ]}
-    fundo="/captacao/locadoras-hero.jpg"
-    foto="/robson.jpg"
-    fotoAlt="Robson Silva"
+    finalTitulo="As férias de janeiro enchem a agenda de quem aparece primeiro."
+    finalTexto="Peça o diagnóstico agora e veja quantas famílias procuram brinquedo pra festa na sua cidade."
   >
     <section class="conta">
       <div class="wrap conta-grid">
