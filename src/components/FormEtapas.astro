@@ -11,8 +11,10 @@ interface Props {
   evento: string;          // rótulo do lead no dataLayer/Pixel
   titulo: string;          // abertura do card (acompanha o título da página)
   texto: string;
+  whatsapp?: string;       // número que recebe (só dígitos, com 55); botão aparece depois do envio
+  msgWhats?: string;       // mensagem pronta; {nome} e {empresa} vêm do formulário (nome primeiro, pela prévia)
 }
-const { nome, etapas, empresaRotulo, evento, titulo, texto } = Astro.props;
+const { nome, etapas, empresaRotulo, evento, titulo, texto, whatsapp, msgWhats } = Astro.props;
 const total = etapas.length + 1;
 ---
 <div class="fe" data-evento={evento}>
@@ -64,9 +66,11 @@ const total = etapas.length + 1;
         <p class="fe-fino">Sem compromisso. Ao enviar, você autoriza a VIA Growth a falar com você por WhatsApp sobre o diagnóstico. <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
       </fieldset>
     </form>
-    <div class="fe-ok" hidden role="status">
+    <div class="fe-ok" hidden role="status" data-whats={whatsapp} data-msg={msgWhats}>
       <h3>Recebi suas respostas.</h3>
       <p>Vou montar a pesquisa de mercado e te chamo no WhatsApp em até 5 minutos no horário comercial. Fora dele, no primeiro horário do dia seguinte.</p>
+      {whatsapp && <p class="fe-ok-ou">Se preferir, já me chama agora:</p>}
+      {whatsapp && <a class="fe-whats" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener" data-cta="whatsapp_obrigado">Falar agora no WhatsApp</a>}
     </div>
   </div>
 </div>
@@ -108,6 +112,8 @@ const total = etapas.length + 1;
   .fe-ok { padding: 8px 0; }
   .fe-ok h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; }
   .fe-ok p { color: var(--gray); }
+  .fe-ok-ou { margin-top: 18px; font-weight: 600; color: var(--ink) !important; }
+  .fe-whats { display: block; text-align: center; margin-top: 10px; background: #1FA855; color: #fff; font-weight: 800; font-size: 1.1rem; text-decoration: none; border-radius: 999px; padding: 17px 22px; }
   @media (max-width: 600px) {
     .fe { padding: 24px 18px 20px; }
     legend { font-size: 1.25rem; }
@@ -173,6 +179,18 @@ const total = etapas.length + 1;
           window.dataLayer.push({ event: 'generate_lead', form_name: evento, event_id: eid });
           if (window.fbq) window.fbq('track', 'Lead', { content_name: evento }, { eventID: eid });
           var ok = raiz.querySelector('.fe-ok');
+          // botão do WhatsApp com a mensagem pronta: o lead puxa a conversa (janela grátis) e já cai no CRM
+          var zap = ok.querySelector('.fe-whats');
+          if (zap && ok.getAttribute('data-whats')) {
+            var msg = (ok.getAttribute('data-msg') || '')
+              .replace('{nome}', form.nome.value.trim().split(' ')[0])
+              .replace('{empresa}', form.empresa.value.trim());
+            zap.href = 'https://wa.me/' + ok.getAttribute('data-whats') + '?text=' + encodeURIComponent(msg);
+            zap.addEventListener('click', function () {
+              window.dataLayer.push({ event: 'whatsapp_click', form_name: evento, local: 'obrigado' });
+              if (window.fbq) window.fbq('track', 'Contact', { content_name: evento });
+            });
+          }
           ok.style.minHeight = form.offsetHeight + 'px';   // card não encolhe no fim
           form.hidden = true;
           if (prog) prog.style.width = '100%';

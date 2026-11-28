@@ -10,7 +10,7 @@ interface Props {
   sub: string;
   itens: string[];
   fundo: string;                      // foto do topo (o nicho, igual ao anúncio)
-  form: { nome: string; evento: string; empresaRotulo: string; titulo: string; texto: string; etapas: { campo: string; pergunta: string; opcoes: string[]; multipla?: boolean }[] };
+  form: { nome: string; evento: string; empresaRotulo: string; titulo: string; texto: string; whatsapp?: string; msgWhats?: string; etapas: { campo: string; pergunta: string; opcoes: string[]; multipla?: boolean }[] };
   prova: Par[];                       // [número, rótulo]
   doresTitulo: string;
   doresLede: string;
@@ -45,7 +45,7 @@ const p = Astro.props;
       <p class="nota">O diagnóstico é gratuito e fica com você, contratando ou não.</p>
     </div>
     <div class="hero-form" id="form">
-      <FormEtapas nome={p.form.nome} evento={p.form.evento} empresaRotulo={p.form.empresaRotulo} titulo={p.form.titulo} texto={p.form.texto} etapas={p.form.etapas} />
+      <FormEtapas nome={p.form.nome} evento={p.form.evento} empresaRotulo={p.form.empresaRotulo} titulo={p.form.titulo} texto={p.form.texto} whatsapp={p.form.whatsapp} msgWhats={p.form.msgWhats} etapas={p.form.etapas} />
     </div>
   </div>
 </section>
