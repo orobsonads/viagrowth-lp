@@ -7,11 +7,18 @@ interface Props {
   etapas: Etapa[];
   empresaRotulo: string;   // "Nome da loja", "Nome da locadora"
   evento: string;          // rótulo do lead no dataLayer/Pixel
+  titulo: string;          // abertura do card (acompanha o título da página)
+  texto: string;
 }
-const { nome, etapas, empresaRotulo, evento } = Astro.props;
+const { nome, etapas, empresaRotulo, evento, titulo, texto } = Astro.props;
 const total = etapas.length + 1;
 ---
 <div class="fe" data-evento={evento}>
+  <div class="fe-topo">
+    <p class="fe-selo">Diagnóstico gratuito · leva 1 minuto</p>
+    <h2 class="fe-titulo">{titulo}</h2>
+    <p class="fe-texto">{texto}</p>
+  </div>
   <div class="fe-barra" aria-hidden="true"><span id="fe-prog"></span></div>
   <form class="fe-form" name={nome} method="POST" data-netlify="true" netlify-honeypot="site-empresa">
     <input type="hidden" name="form-name" value={nome} />
@@ -59,18 +66,22 @@ const total = etapas.length + 1;
 </div>
 
 <style>
-  .fe { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px 24px 24px; box-shadow: 0 18px 50px rgba(7, 13, 28, 0.12); color: var(--ink); }
-  .fe-barra { height: 6px; background: #EDF0F5; border-radius: 3px; overflow: hidden; margin-bottom: 22px; }
+  .fe { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 32px 30px 28px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35); color: var(--ink); }
+  .fe-topo { margin-bottom: 22px; }
+  .fe-selo { display: inline-block; background: #E6F7FB; color: var(--ciano-ink); font-weight: 700; font-size: 0.85rem; border-radius: 999px; padding: 6px 14px; }
+  .fe-titulo { font-family: 'Anton', 'Inter', sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(1.9rem, 3.2vw, 2.5rem); line-height: 1.05; letter-spacing: 0.005em; margin-top: 14px; color: var(--navy); }
+  .fe-texto { color: var(--gray); font-size: 1.02rem; margin-top: 10px; }
+  .fe-barra { height: 8px; background: #EDF0F5; border-radius: 4px; overflow: hidden; margin-bottom: 24px; }
   .fe-barra span { display: block; height: 100%; width: 0; background: var(--ciano); transition: width .25s; }
   .fe-hp { position: absolute; left: -9999px; }
   fieldset { border: 0; min-width: 0; }
-  legend { font-weight: 800; font-size: 1.28rem; line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 16px; padding: 0; }
-  .fe-num { display: block; font-size: 0.8rem; font-weight: 600; color: var(--gray); margin-bottom: 6px; letter-spacing: 0; }
+  legend { font-weight: 800; font-size: 1.45rem; line-height: 1.28; letter-spacing: -0.015em; margin-bottom: 18px; padding: 0; }
+  .fe-num { display: block; font-size: 0.85rem; font-weight: 700; color: var(--ciano-ink); margin-bottom: 6px; letter-spacing: 0; }
   .fe-dica { color: var(--gray); font-size: 0.9rem; margin: -8px 0 12px; }
   .fe-opcoes { display: grid; gap: 10px; }
-  .fe-op { display: flex; align-items: center; gap: 12px; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; cursor: pointer; font-weight: 600; font-size: 1rem; background: #fff; transition: border-color .15s, background .15s; }
+  .fe-op { display: flex; align-items: center; gap: 12px; border: 1.5px solid var(--line); border-radius: 14px; padding: 17px 18px; cursor: pointer; font-weight: 600; font-size: 1.08rem; background: #fff; transition: border-color .15s, background .15s; }
   .fe-op:hover { border-color: var(--ciano-ink); }
-  .fe-op input { width: 20px; height: 20px; accent-color: var(--ciano-ink); flex: none; }
+  .fe-op input { width: 22px; height: 22px; accent-color: var(--ciano-ink); flex: none; }
   .fe-op:has(input:checked) { border-color: var(--ciano-ink); background: #E6F7FB; }
   .fe-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; }
   .fe-voltar { background: none; border: 0; color: var(--gray); font: inherit; font-size: 0.95rem; cursor: pointer; padding: 8px 0; }
@@ -83,6 +94,7 @@ const total = etapas.length + 1;
   .fe-campos input:focus { border-color: var(--ciano-ink); outline: none; }
   .fe-erro { color: var(--erro); font-size: 0.92rem; margin-top: 10px; min-height: 1em; }
   .fe-fino { color: var(--gray); font-size: 0.8rem; margin-top: 10px; line-height: 1.45; }
+  @media (max-width: 600px) { .fe { padding: 24px 18px 20px; } legend { font-size: 1.3rem; } }
   .fe-ok h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; }
   .fe-ok p { color: var(--gray); }
 </style>

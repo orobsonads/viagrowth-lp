@@ -25,6 +25,7 @@ import PaginaCaptacao from '../components/PaginaCaptacao.astro';
     ]}
     buscasNota="Buscas por mês no Brasil, média de nov/2025 a out/2026. Fonte: Planejador de Palavras-chave do Google. Em dezembro, 'aluguel de mesas e cadeiras' passa de 22 mil buscas."
     diagTitulo="O que vem no diagnóstico da sua locadora"
+    diagLede="Uma pesquisa de mercado feita pra sua locadora, entregue numa conversa de 30 minutos, com os prints e os links."
     diag={[
       ['Procura na sua cidade', 'Quantas famílias pesquisam pula-pula, inflável e cama elástica na sua região, mês a mês.'],
       ['Quem aparece pra essas famílias', 'Quais locadoras anunciam aí hoje, no Google e no Instagram, e com qual oferta.'],
@@ -34,11 +35,13 @@ import PaginaCaptacao from '../components/PaginaCaptacao.astro';
       nome: 'locadoras',
       evento: 'lead_locadoras',
       empresaRotulo: 'Nome da locadora',
+      titulo: 'Descubra de onde podem vir suas próximas reservas',
+      texto: 'Responda 5 perguntas rápidas. Eu levanto quantas famílias procuram brinquedo pra festa na sua cidade e te chamo no WhatsApp.',
       etapas: [
+        { campo: 'desafio', pergunta: 'O que mais trava a sua locadora hoje?', opcoes: ['Agenda com fim de semana vazio', 'Dependo de indicação', 'Cliente só pergunta o preço e some', 'Demoro pra responder', 'Já anuncio e não dá retorno'] },
+        { campo: 'aluga', pergunta: 'O que você aluga?', multipla: true, opcoes: ['Infláveis e tobogãs', 'Pula-pula e cama elástica', 'Mesas e cadeiras', 'Recreação e monitores', 'Outros itens de festa'] },
         { campo: 'itens', pergunta: 'Quantos brinquedos e itens você tem pra alugar?', opcoes: ['Até 10', '11 a 30', '31 a 60', 'Mais de 60'] },
-        { campo: 'aluga', pergunta: 'O que você aluga?', multipla: true, opcoes: ['Infláveis', 'Pula-pula e cama elástica', 'Mesas e cadeiras', 'Recreação e monitores', 'Outros itens de festa'] },
         { campo: 'origem_clientes', pergunta: 'De onde vem o cliente hoje?', multipla: true, opcoes: ['Indicação', 'Instagram', 'Google', 'Marketplace e OLX', 'Grupos de WhatsApp'] },
-        { campo: 'desafio', pergunta: 'O que mais trava hoje?', opcoes: ['Agenda com fim de semana vazio', 'Dependo de indicação', 'Cliente só pergunta o preço e some', 'Demoro pra responder', 'Já anuncio e não dá retorno'] },
         { campo: 'prazo', pergunta: 'Quando você quer resolver isso?', opcoes: ['Agora, antes das férias', 'Em janeiro', 'Nos próximos 3 meses', 'Só estou pesquisando'] },
       ],
     }}
@@ -47,6 +50,7 @@ import PaginaCaptacao from '../components/PaginaCaptacao.astro';
       ['Funciona pra locadora pequena?', 'Funciona. O anúncio no Google aparece pra quem já está procurando brinquedo pra festa perto de você, então cada real vai pra quem tem intenção de alugar.'],
       ['Atendem minha cidade?', 'Sim. A gente trabalha à distância com locadoras de qualquer lugar do Brasil.'],
     ]}
+    fundo="/captacao/locadoras-hero.jpg"
     foto="/robson.jpg"
     fotoAlt="Robson Silva"
   >

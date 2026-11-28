@@ -25,22 +25,25 @@ import PaginaCaptacao from '../components/PaginaCaptacao.astro';
     ]}
     buscasNota="Buscas por mês no Brasil, média de nov/2025 a out/2026. Fonte: Planejador de Palavras-chave do Google. Em janeiro, 'móveis planejados' chega a 90.500 buscas, o topo do ano."
     diagTitulo="O que vem no diagnóstico da sua loja"
+    diagLede="Uma pesquisa de mercado feita pra sua loja, entregue numa conversa de 30 minutos, com os prints e os links."
     diag={[
-      ['Cliente oculto', 'Peço orçamento no WhatsApp da sua loja como se fosse cliente e meço quanto tempo levam pra responder e se alguém me chama de novo depois.'],
-      ['Procura na sua cidade', 'Quantas pessoas pesquisam planejados na sua região e quem aparece pra elas hoje.'],
-      ['Concorrentes da região', 'Quem anuncia perto de você, há quanto tempo e com qual oferta, com o link de cada anúncio.'],
+      ['O que os grandes lojistas estão fazendo', 'Os anúncios que as lojas que mais vendem estão rodando agora, na Biblioteca de Anúncios da Meta e na Central de Transparência do Google: oferta, formato e há quanto tempo cada um está no ar.'],
+      ['Procura na sua cidade', 'Quantas pessoas pesquisam planejados na sua região, mês a mês, e quem aparece pra elas hoje.'],
+      ['Concorrentes da sua região', 'Quem anuncia perto de você e com qual oferta, e onde está a brecha pra sua loja.'],
     ]}
     form={{
       nome: 'planejados',
       evento: 'lead_planejados',
       empresaRotulo: 'Nome da loja',
+      titulo: 'Descubra de onde podem vir suas próximas vendas',
+      texto: 'Responda 6 perguntas rápidas. Eu monto a pesquisa de mercado da sua região e te chamo no WhatsApp.',
       etapas: [
-        { campo: 'cargo', pergunta: 'Você é o quê na loja?', opcoes: ['Dono ou sócio', 'Gerente comercial', 'Outro cargo'] },
+        { campo: 'desafio', pergunta: 'O que mais trava a venda na sua loja hoje?', opcoes: ['Pouco cliente novo', 'Cliente some depois do orçamento', 'Demora pra responder no WhatsApp', 'Não sei de onde vem a venda', 'Já tenho agência e não vejo resultado'] },
+        { campo: 'origem_clientes', pergunta: 'De onde vem o cliente hoje?', multipla: true, opcoes: ['Indicação', 'Arquitetos', 'Instagram', 'Anúncio pago', 'Movimento da loja'] },
         { campo: 'lojas', pergunta: 'Quantas lojas com showroom vocês têm?', opcoes: ['1 loja', '2 ou 3 lojas', '4 ou mais', 'Ainda não tenho showroom'] },
         { campo: 'equipe', pergunta: 'Quantos projetistas e vendedores?', opcoes: ['Só eu', '2 ou 3', '4 a 6', '7 ou mais'] },
-        { campo: 'origem_clientes', pergunta: 'De onde vem o cliente hoje?', multipla: true, opcoes: ['Indicação', 'Arquitetos', 'Instagram', 'Anúncio pago', 'Movimento da loja'] },
-        { campo: 'desafio', pergunta: 'O que mais trava a venda hoje?', opcoes: ['Pouco cliente novo', 'Cliente some depois do orçamento', 'Demora pra responder no WhatsApp', 'Não sei de onde vem a venda', 'Já tenho agência e não vejo resultado'] },
         { campo: 'prazo', pergunta: 'Quando você quer resolver isso?', opcoes: ['Agora, em dezembro', 'Em janeiro', 'Nos próximos 3 meses', 'Só estou pesquisando'] },
+        { campo: 'cargo', pergunta: 'E qual é o seu papel na loja?', opcoes: ['Dono ou sócio', 'Gerente comercial', 'Outro'] },
       ],
     }}
     perguntas={[
@@ -48,6 +51,7 @@ import PaginaCaptacao from '../components/PaginaCaptacao.astro';
       ['Vocês fazem só o anúncio?', 'Não. Anúncio sem atendimento não fecha venda. A gente cuida do tráfego pago, da página, do CRM e do roteiro de atendimento, e o seu time fecha a venda com a gente do lado.'],
       ['Atendem minha cidade?', 'Sim. A gente trabalha à distância com lojas de qualquer lugar do Brasil, com relatório toda segunda e reunião todo mês.'],
     ]}
+    fundo="/captacao/planejados-hero.jpg"
     foto="/robson.jpg"
     fotoAlt="Robson Silva"
   />
