@@ -33,7 +33,8 @@ const total = etapas.length + 1;
 
       {etapas.map((e, i) => (
         <fieldset class={i === 0 ? 'fe-etapa ativa' : 'fe-etapa'} data-i={i} aria-hidden={i === 0 ? undefined : 'true'}>
-          <legend><span class="fe-num">{i + 1} de {total}</span>{e.pergunta}</legend>
+          <p class="fe-num">{i + 1} de {total}</p>
+          <legend>{e.pergunta}</legend>
           {e.multipla && <p class="fe-dica">Pode marcar mais de uma.</p>}
           <div class="fe-opcoes">
             {e.opcoes.map((o, k) => (
@@ -51,7 +52,8 @@ const total = etapas.length + 1;
       ))}
 
       <fieldset class="fe-etapa fe-final" data-i={etapas.length} aria-hidden="true">
-        <legend><span class="fe-num">{total} de {total}</span>Pra quem eu mando o diagnóstico?</legend>
+        <p class="fe-num">{total} de {total}</p>
+        <legend>Pra quem eu mando o diagnóstico?</legend>
         <div class="fe-campos">
           <label>Seu nome<input type="text" name="nome" autocomplete="name" required id={`${nome}-nome`} /></label>
           <label>{empresaRotulo}<input type="text" name="empresa" autocomplete="organization" required id={`${nome}-empresa`} /></label>
@@ -90,7 +92,8 @@ const total = etapas.length + 1;
   .fe-etapa.ativa { visibility: visible; }
   legend { font-weight: 800; font-size: 1.4rem; line-height: 1.28; letter-spacing: -0.015em; margin-bottom: 16px; padding: 0; float: left; width: 100%; }
   legend + * { clear: both; }
-  .fe-num { display: block; font-size: 0.85rem; font-weight: 700; color: var(--ciano-ink); margin-bottom: 6px; letter-spacing: 0; }
+  /* o contador fica FORA da legend: a tag do CRM lê a legend como pergunta ("1 de 6O que..." colado, 29/11) */
+  .fe-num { display: block; font-size: 0.85rem; font-weight: 700; color: var(--ciano-ink); margin: 0 0 6px; letter-spacing: 0; }
   .fe-dica { color: var(--gray); font-size: 0.9rem; margin: -6px 0 10px; }
   .fe-opcoes { display: grid; gap: 9px; }
   .fe-op { display: flex; align-items: center; gap: 14px; border: 1.5px solid var(--line); border-radius: 14px; padding: 15px 18px; cursor: pointer; font-weight: 600; font-size: 1.05rem; background: #fff; transition: border-color .15s, background .15s; }
